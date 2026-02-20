@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EINC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .cooperation-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .cooperation-link:hover {
+            color: #ff6b35;
+            transform: translateX(5px);
+        }
+
+        .cooperation-link .play-icon {
+            width: 20px;
+            height: 20px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cooperation-link .play-icon::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 6px solid currentColor;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            margin-left: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ff6b35;
+            animation: pulse 2s infinite;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 120px 40px 80px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 200, 100, 0.1) 0%, transparent 50%);
+            animation: gradientShift 10s ease infinite;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-left {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .main-title {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 0%, #ff6b35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        .credits-section {
+            margin-bottom: 30px;
+        }
+
+        .credits-title {
+            font-size: 18px;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .credits-list {
+            list-style: none;
+            font-size: 16px;
+            line-height: 2;
+            color: #ccc;
+        }
+
+        .credits-list li {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .credits-list li:nth-child(1) { animation-delay: 0.2s; }
+        .credits-list li:nth-child(2) { animation-delay: 0.4s; }
+        .credits-list li:nth-child(3) { animation-delay: 0.6s; }
+
+        .world-section {
+            margin-top: 30px;
+        }
+
+        .world-title {
+            font-size: 18px;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero-right {
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .logo-container {
+            position: relative;
+            text-align: center;
+        }
+
+        .logo-barcode {
+            width: 100%;
+            height: 60px;
+            background: repeating-linear-gradient(
+                90deg,
+                #fff 0px,
+                #fff 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            margin-bottom: 20px;
+            opacity: 0.7;
+            animation: barcodeScan 2s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #ff6b35;
+            text-transform: uppercase;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(20px) brightness(0.5);
+        }
+
+        .book-button {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+            animation: buttonFloat 3s ease-in-out infinite;
+        }
+
+        .book-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.6);
+        }
+
+        .carousel-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-arrows:hover {
+            border-color: #ff6b35;
+            background: rgba(255, 107, 53, 0.2);
+        }
+
+        .carousel-left {
+            left: 20px;
+        }
+
+        .carousel-right {
+            right: 20px;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: #000;
+            padding: 100px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .steps-arrows {
+            position: absolute;
+            left: 40px;
+            top: 50px;
+            font-size: 60px;
+            color: #fff;
+            opacity: 0.3;
+            animation: arrowBounce 2s ease-in-out infinite;
+        }
+
+        .steps-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .step-card:nth-child(1) { animation-delay: 0.2s; }
+        .step-card:nth-child(2) { animation-delay: 0.4s; }
+        .step-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 107, 53, 0.1);
+            border-color: #ff6b35;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .step-number {
+            font-size: 14px;
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .step-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .step-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 40px;
+            background: #0a0a0a;
+            min-height: 60vh;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #fff;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .about-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        /* Game Section */
+        .game-section {
+            padding: 100px 40px;
+            background: #000;
+            min-height: 60vh;
+        }
+
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Install Section */
+        .install-section {
+            padding: 100px 40px;
+            background: #0a0a0a;
+            min-height: 60vh;
+        }
+
+        .install-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .install-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        .install-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.8));
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes buttonFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes barcodeScan {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes arrowBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .main-title {
+                font-size: 48px;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .book-button {
+                width: 150px;
+                height: 150px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .main-title {
+                font-size: 36px;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="mailto:contact@einc.com" class="cooperation-link">
+            <div class="play-icon"></div>
+            <span>ДЛЯ СОТРУДНИЧЕСТВА</span>
+        </a>
+        <div class="header-right">
+            <div class="header-icon"></div>
+            <nav>
+                <a href="#services">Услуги</a>
+                <a href="#about">О нас</a>
+                <a href="#more">Больше информации</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="main-title">EINC</h1>
+                
+                <div class="credits-section">
+                    <div class="credits-title">+ Credits:</div>
+                    <ul class="credits-list">
+                        <li>Арсений Пупкин</li>
+                    </ul>
+                </div>
+
+                <div class="world-section">
+                    <div class="world-title">+ WORLD:</div>
+                    <ul class="credits-list">
+                        <li>LIL YACHTY</li>
+                        <li>YN JAY</li>
+                        <li>AZIZI GIBSON</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="logo-container">
+                    <div class="logo-barcode"></div>
+                    <div class="logo-text">EINC</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="book-button">Забронировать время</button>
+
+        <div class="carousel-arrows carousel-left">←</div>
+        <div class="carousel-arrows carousel-right">→</div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="services">
+        <div class="steps-arrows">↓↓</div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">Step 1</div>
+                <h2 class="step-title">ЗАПИСЬ ХИТА</h2>
+                <p class="step-description">
+                    Посети студии звукозаписи EINC для записи своего материала, предварительно подготовив текст и бит к своему треку! Комфорт в работе, лучшее оборудование и индивидуальный подход ждут тебя!
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">Step 2</div>
+                <h2 class="step-title">СВЕДЕНИЕ И МАСТЕРИНГ</h2>
+                <p class="step-description">
+                    Сделай сведение и мастеринг своих треков прямо на студии в рамках сессии или дистанционно, отправив файлы своего проекта.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">Step 3</div>
+                <h2 class="step-title">УСЛУГИ ОТ ПАРТНЕРОВ</h2>
+                <p class="step-description">
+                    Обратись к сервисам наших официальных партнеров по созданию дизайна для обложки, выгрузке релиза на площадки, съемки клипа и мн. др.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <h2 class="section-title">О нас</h2>
+            <div class="about-content">
+                <p>Здесь будет информация о нас. Скрины будут добавлены позже.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section class="game-section" id="more">
+        <div class="game-container">
+            <h2 class="section-title">О игре</h2>
+            <div class="about-content">
+                <p>Информация об игре будет добавлена позже.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Install Section -->
+    <section class="install-section">
+        <div class="install-container">
+            <h2 class="section-title">Установка</h2>
+            <div class="about-content">
+                <p>Информация об установке будет добавлена позже.</p>
+            </div>
+            <a href="#" class="install-button">Скачать</a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Carousel functionality (placeholder)
+        let currentSlide = 0;
+        const carouselLeft = document.querySelector('.carousel-left');
+        const carouselRight = document.querySelector('.carousel-right');
+
+        carouselLeft.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + 3) % 3;
+            updateCarousel();
+        });
+
+        carouselRight.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % 3;
+            updateCarousel();
+        });
+
+        function updateCarousel() {
+            // Placeholder for carousel functionality
+            console.log('Slide:', currentSlide);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.step-card, .section-title, .about-content').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Book button functionality
+        document.querySelector('.book-button').addEventListener('click', () => {
+            alert('Функция бронирования будет добавлена позже');
+        });
+    </script>
+</body>
+</html>
